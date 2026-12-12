@@ -8,7 +8,11 @@
 
   /* Topo */
   var topo = document.querySelector(".topo");
-  function aoRolar() { if (topo) topo.classList.toggle("rolou", window.scrollY > 8); }
+  var barra = document.querySelector(".barra-acao");
+  function aoRolar() {
+    if (topo) topo.classList.toggle("rolou", window.scrollY > 8);
+    if (barra) barra.classList.toggle("visivel", window.scrollY > 560);
+  }
   window.addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 

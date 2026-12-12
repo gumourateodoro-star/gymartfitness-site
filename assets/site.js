@@ -5,7 +5,7 @@
   var G = window.GYM;
   if (!G) return;
 
-  var SETA = '<svg aria-hidden="true"><use href="#seta"/></svg>';
+  var SETA = '<span class="botao-icone"><svg aria-hidden="true"><use href="#seta"/></svg></span>';
 
   /* Hora atual em São Sebastião do Caí (Brasília), sem depender do fuso do aparelho. */
   function agoraNoCai() {
@@ -78,7 +78,7 @@
       '<div class="preco"><span class="rs">R$</span><strong>' + plano.valor + '</strong><span class="unidade">' + escapar(plano.unidade) + "</span></div>";
     var detalhe = plano.detalhe ? '<p class="detalhe">' + escapar(plano.detalhe) + "</p>" : "";
     var selo = plano.destaque ? '<span class="selo-menor">Menor valor</span>' : "";
-    var cta = '<a class="saida-link" href="' + linkFechamento(plano) + '">Assinar ' + escapar(plano.nome) + " " + SETA + "</a>";
+    var cta = '<a class="saida-link" href="' + linkFechamento(plano) + '"><span>Assinar ' + escapar(plano.nome) + "</span>" + SETA + "</a>";
     if (plano.destaque) {
       return '<article class="placa-plano principal" aria-labelledby="p-' + plano.id + '">' +
         '<div class="colunas"><div class="topo-placa"><h3 id="p-' + plano.id + '">Plano ' + escapar(plano.nome) + "</h3>" + selo + "</div>" +
