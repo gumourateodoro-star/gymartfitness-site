@@ -431,7 +431,7 @@ table.comparar { width: 100%; border-collapse: collapse; min-width: 760px; font-
 }
 .aula-foto:hover img { transform: scale(1.03); }
 /* No recorte 4:3 do celular, manter rostos no quadro. */
-#gap .aula-foto img { object-position: 50% 12%; }
+#gap .aula-foto img, #atleta-pro .aula-foto img { object-position: 50% 15%; }
 
 .aula-onde { margin: 0 0 12px; color: var(--amarelo); font-weight: 800; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
 .aula h3 { font-size: clamp(2.5rem, 5vw, 4.1rem); text-transform: uppercase; letter-spacing: -.025em; line-height: .95; }
