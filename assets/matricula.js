@@ -1,7 +1,7 @@
 /* Página de fechamento: plano escolhido (vem do ?plano= do botão do site ou do WhatsApp),
    dados da pessoa e conclusão. Nada é enviado a servidor: os dados só vão na mensagem
    de WhatsApp que a própria pessoa envia. Quando o plano tiver linkPagamento (planos.js),
-   o botão passa a levar ao pagamento online. */
+   o botão passa a levar ao pagamento online (só cartão de crédito, cobrança única). */
 (function () {
   "use strict";
 
@@ -46,7 +46,10 @@
 
     var online = !!p.linkPagamento;
     aviso.innerHTML = online
-      ? "<strong>Pagamento seguro pelo Asaas</strong><p>Você vai para a página do Asaas e paga com cartão, Pix ou boleto. A mensalidade se repete todo mês.</p>"
+      ? "<strong>Pagamento seguro pelo Asaas</strong><p>Você vai para a página do Asaas e paga no cartão de crédito" +
+        (p.parcelas > 1 ? ", em até " + p.parcelas + "x" : "") +
+        ". O valor já inclui a inscrição de " + G.taxaInscricao + " de aluno novo, e a taxa do cartão aparece antes de você confirmar. " +
+        'Prefere Pix ou já é aluno? Fale com a equipe pelo <a href="https://wa.me/' + G.whatsapp + '">WhatsApp</a>.</p>'
       : "<strong>Pagamento online em breve</strong><p>Por enquanto a matrícula é concluída com a nossa equipe pelo WhatsApp: você envia seus dados e a equipe combina o pagamento com você.</p>";
     botao.innerHTML = (online ? "Ir para o pagamento" : "Concluir pelo WhatsApp") +
       ' <svg aria-hidden="true"><use href="#seta"/></svg>';
