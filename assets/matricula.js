@@ -18,7 +18,17 @@
   var porId = {};
   G.planos.forEach(function (p) { porId[p.id] = p; });
 
-  var pedido = new URLSearchParams(location.search).get("plano");
+  var busca = new URLSearchParams(location.search);
+  var pedido = busca.get("plano");
+  // Renovação: endereço que a Maia manda para quem já é aluno. Sem taxa de inscrição.
+  var renovacao = busca.get("renovacao") === "1";
+  if (renovacao) {
+    var titulo = document.querySelector(".matricula-cabeca h1");
+    var apoio = document.querySelector(".matricula-cabeca .apoio");
+    if (titulo) titulo.textContent = "Renovação";
+    if (apoio) apoio.textContent = "Para quem já é aluno: escolha o plano, confira seus dados e faça o pagamento, sem taxa de inscrição.";
+    document.title = "Renovação · Gym ArtFitness";
+  }
   var atual = porId[pedido] ? pedido : "anual";
 
   opcoes.innerHTML = G.planos.map(function (p) {
@@ -38,22 +48,29 @@
       "<dl>" +
       "<div><dt>Acesso</dt><dd>" + U.escapar(p.acesso) + "</dd></div>" +
       "<div><dt>Mensalidade</dt><dd>R$ " + p.valor + "</dd></div>" +
-      "<div><dt>Taxa de inscrição</dt><dd>" + G.taxaInscricao + "</dd></div>" +
+      (renovacao ? "" : "<div><dt>Taxa de inscrição</dt><dd>" + G.taxaInscricao + "</dd></div>") +
       "</dl>" +
       '<p class="detalhe">' + (p.detalhe ? U.escapar(p.detalhe) + " " : "") +
-      "A taxa vale para novos alunos. Forma de pagamento e demais condições a equipe confirma com você.</p>" +
+      (renovacao ? "Renovação para quem já é aluno, sem taxa de inscrição. " : "A taxa vale para novos alunos. ") +
+      "Forma de pagamento e demais condições a equipe confirma com você.</p>" +
       "</div>";
 
-    var online = !!p.linkPagamento;
-    aviso.innerHTML = online
+    var link = renovacao ? p.linkRenovacao : p.linkPagamento;
+    var online = !!link;
+    aviso.innerHTML = online && renovacao
+      ? "<strong>Pagamento seguro pelo Asaas</strong><p>Você vai para a página do Asaas e paga no cartão de crédito" +
+        (p.parcelas > 1 ? ", em até " + p.parcelas + "x" : "") +
+        ". Como você já é aluno, não tem taxa de inscrição. A taxa do cartão aparece antes de você confirmar. " +
+        'Prefere Pix? Fale com a equipe pelo <a href="https://wa.me/' + G.whatsapp + '">WhatsApp</a>.</p>'
+      : online
       ? "<strong>Pagamento seguro pelo Asaas</strong><p>Você vai para a página do Asaas e paga no cartão de crédito" +
         (p.parcelas > 1 ? ", em até " + p.parcelas + "x" : "") +
         ". O valor já inclui a inscrição de " + G.taxaInscricao + " de aluno novo, e a taxa do cartão aparece antes de você confirmar. " +
         'Prefere Pix ou já é aluno? Fale com a equipe pelo <a href="https://wa.me/' + G.whatsapp + '">WhatsApp</a>.</p>'
-      : "<strong>Pagamento online em breve</strong><p>Por enquanto a matrícula é concluída com a nossa equipe pelo WhatsApp: você envia seus dados e a equipe combina o pagamento com você.</p>";
+      : "<strong>Pagamento online em breve</strong><p>Por enquanto " + (renovacao ? "a renovação" : "a matrícula") + " é concluída com a nossa equipe pelo WhatsApp: você envia seus dados e a equipe combina o pagamento com você.</p>";
     botao.innerHTML = (online ? "Ir para o pagamento" : "Concluir pelo WhatsApp") +
       ' <svg aria-hidden="true"><use href="#seta"/></svg>';
-    history.replaceState(null, "", "?plano=" + encodeURIComponent(atual));
+    history.replaceState(null, "", "?plano=" + encodeURIComponent(atual) + (renovacao ? "&renovacao=1" : ""));
   }
 
   opcoes.addEventListener("change", function (e) {
@@ -85,12 +102,13 @@
     }
 
     var p = porId[atual];
-    if (p.linkPagamento) {
-      window.location.href = p.linkPagamento;
+    var link = renovacao ? p.linkRenovacao : p.linkPagamento;
+    if (link) {
+      window.location.href = link;
       return;
     }
     var linhas = [
-      "Oi! Quero fazer a matrícula pelo site.",
+      renovacao ? "Oi! Já sou aluno e quero renovar pelo site." : "Oi! Quero fazer a matrícula pelo site.",
       "Plano: " + p.nome + " (R$ " + p.valor + " " + p.unidade + ")",
       "Nome: " + nome.value.trim(),
       "WhatsApp: " + whats.value.trim()
